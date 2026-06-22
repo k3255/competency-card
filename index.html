@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>나의 핵심 역량 카드 Selector</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="자신만의 핵심 역량 카드 3가지를 선택하고, 전문적인 PDF 보고서로 저장 및 다운로드 할 수 있는 웹 사이트입니다.">
+  
+  <!-- Google Fonts (Outfit & Noto Sans KR) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- html2pdf.js CDN (HTML to PDF) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Decorative Background Glows -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <i data-lucide="award" class="logo-icon"></i>
+        <span>COMPETENCY CARD</span>
+      </div>
+      <h1>나의 핵심 역량 설계기</h1>
+      <p class="subtitle">보유 역량 목록에서 <strong>3가지 핵심 역량</strong>을 선택해주세요</p>
+    </header>
+
+    <!-- Top: Available Competency Cards Pool -->
+    <section class="pool-section glass-panel">
+      <div class="section-header">
+        <div class="section-title">
+          <i data-lucide="layout-grid"></i>
+          <h2>보유 역량 목록 <span class="badge" id="pool-count">10</span></h2>
+        </div>
+        <span class="guide-text"><i data-lucide="info"></i> 카드를 아래 슬롯으로 드래그하거나, 클릭하여 편리하게 선택하세요.</span>
+      </div>
+      
+      <div class="cards-grid" id="cards-pool">
+        <!-- Javascript will populate 10 competency cards here -->
+      </div>
+    </section>
+
+    <!-- Bottom: Selection Area with 3 Slots -->
+    <section class="selection-section glass-panel">
+      <div class="section-header">
+        <div class="section-title">
+          <i data-lucide="check-square"></i>
+          <h2>선택된 핵심 역량 <span class="counter-badge" id="selection-counter">0 / 3</span></h2>
+        </div>
+        <span class="guide-text">우선순위(1~3순위)에 맞춰 역량 카드를 배치하세요.</span>
+      </div>
+
+      <div class="slots-container" id="slots-container">
+        <!-- Slot 1 -->
+        <div class="slot-wrapper" data-priority="1">
+          <div class="slot-header">1순위 핵심 역량</div>
+          <div class="slot" id="slot-1" data-slot-index="0">
+            <div class="slot-placeholder">
+              <i data-lucide="plus-circle" class="placeholder-icon"></i>
+              <p>카드를 드래그하거나 클릭하여 추가</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slot 2 -->
+        <div class="slot-wrapper" data-priority="2">
+          <div class="slot-header">2순위 핵심 역량</div>
+          <div class="slot" id="slot-2" data-slot-index="1">
+            <div class="slot-placeholder">
+              <i data-lucide="plus-circle" class="placeholder-icon"></i>
+              <p>카드를 드래그하거나 클릭하여 추가</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slot 3 -->
+        <div class="slot-wrapper" data-priority="3">
+          <div class="slot-header">3순위 핵심 역량</div>
+          <div class="slot" id="slot-3" data-slot-index="2">
+            <div class="slot-placeholder">
+              <i data-lucide="plus-circle" class="placeholder-icon"></i>
+              <p>카드를 드래그하거나 클릭하여 추가</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- User Information Panel (for PDF Report customization) -->
+    <section class="user-info-section glass-panel">
+      <div class="section-title">
+        <i data-lucide="user-cog"></i>
+        <h2>보고서 정보 입력</h2>
+      </div>
+      <div class="input-grid">
+        <div class="input-group">
+          <label for="user-name">이름</label>
+          <input type="text" id="user-name" placeholder="홍길동" autocomplete="off">
+        </div>
+        <div class="input-group">
+          <label for="user-dept">소속 / 직무</label>
+          <input type="text" id="user-dept" placeholder="개발팀 / 프론트엔드 개발자" autocomplete="off">
+        </div>
+        <div class="input-group full-width">
+          <label for="user-vision">나의 다짐 및 한 줄 코멘트</label>
+          <input type="text" id="user-vision" placeholder="끊임없이 성장하고 협업을 촉진하는 개발자가 되겠습니다." autocomplete="off">
+        </div>
+      </div>
+    </section>
+
+    <!-- Actions Panel -->
+    <div class="actions-panel">
+      <button id="btn-reset" class="btn btn-secondary">
+        <i data-lucide="rotate-ccw"></i> 초기화
+      </button>
+      <button id="btn-download" class="btn btn-primary" disabled>
+        <i data-lucide="file-down"></i> PDF 보고서 저장
+      </button>
+    </div>
+  </div>
+
+  <!-- Off-screen container for rendering the PDF before export (styled like a clean light-themed A4 report) -->
+  <div id="pdf-export-container"></div>
+
+  <!-- Main JavaScript Logic -->
+  <script src="app.js"></script>
+</body>
+</html>

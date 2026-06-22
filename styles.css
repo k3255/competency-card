@@ -1,0 +1,921 @@
+/* ----------------------------------------------------
+   1. Design System & Global Variables
+---------------------------------------------------- */
+:root {
+  /* Core Colors */
+  --bg-app: #f8fafc;        /* Soft slate-50 light background */
+  --bg-panel: #ffffff;      /* Pure white panels */
+  --bg-input: #ffffff;      /* Pure white input boxes */
+  --text-main: #0f172a;     /* Slate-900 high readability */
+  --text-muted: #475569;    /* Slate-600 secondary text */
+  --border-subtle: #e2e8f0; /* Slate-200 borders */
+  --border-focus: #6366f1;  /* Indigo-500 active border */
+  --glow-color: rgba(99, 102, 241, 0.08);
+
+  /* Gradients */
+  --grad-primary: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  --grad-secondary: linear-gradient(135deg, #2563eb 0%, #0891b2 100%);
+
+  /* Card Theme Gradients */
+  --theme-purple-grad: linear-gradient(135deg, #8b5cf6, #d946ef);
+  --theme-blue-grad: linear-gradient(135deg, #3b82f6, #06b6d4);
+  --theme-emerald-grad: linear-gradient(135deg, #10b981, #3b82f6);
+  --theme-amber-grad: linear-gradient(135deg, #f59e0b, #ef4444);
+  --theme-rose-grad: linear-gradient(135deg, #ec4899, #f43f5e);
+  --theme-indigo-grad: linear-gradient(135deg, #6366f1, #a855f7);
+  --theme-teal-grad: linear-gradient(135deg, #14b8a6, #0ea5e9);
+  --theme-violet-grad: linear-gradient(135deg, #4f46e5, #7c3aed);
+  --theme-cyan-grad: linear-gradient(135deg, #06b6d4, #3b82f6);
+  --theme-pink-grad: linear-gradient(135deg, #f43f5e, #d946ef);
+
+  /* Fonts */
+  --font-family: 'Outfit', 'Noto Sans KR', sans-serif;
+  
+  /* Transitions */
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: all 0.15s ease;
+}
+
+/* ----------------------------------------------------
+   2. Reset & Structure
+---------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  font-family: var(--font-family);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  line-height: 1.6;
+  padding-bottom: 5rem;
+}
+
+/* Decorative Background Glows (Soften for light theme) */
+.bg-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(160px);
+  z-index: -1;
+  opacity: 0.07; /* significantly reduced opacity for light theme */
+  pointer-events: none;
+}
+
+.bg-glow-1 {
+  background: radial-gradient(circle, #6366f1 0%, transparent 70%);
+  top: -10%;
+  right: -5%;
+}
+
+.bg-glow-2 {
+  background: radial-gradient(circle, #06b6d4 0%, transparent 70%);
+  bottom: 10%;
+  left: -5%;
+}
+
+.app-container {
+  width: 92%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 3.5rem;
+}
+
+/* ----------------------------------------------------
+   3. Header Styling
+---------------------------------------------------- */
+.app-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(99, 102, 241, 0.06);
+  padding: 0.5rem 1.2rem;
+  border-radius: 50px;
+  border: 1px solid rgba(99, 102, 241, 0.12);
+  margin-bottom: 1.2rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #4f46e5;
+}
+
+.logo-icon {
+  width: 16px;
+  height: 16px;
+  color: #4f46e5;
+}
+
+.app-header h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(to right, #0f172a, #3b82f6, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.8rem;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.subtitle strong {
+  color: #4f46e5;
+  font-weight: 700;
+}
+
+/* ----------------------------------------------------
+   4. Common Panel & Form Elements
+---------------------------------------------------- */
+.glass-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  padding: 2rem;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04); /* clean light shadow */
+  transition: var(--transition-smooth);
+}
+
+.glass-panel:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.8rem;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 1.2rem;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.section-title i {
+  color: #4f46e5;
+  width: 22px;
+  height: 22px;
+}
+
+.section-title h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.badge, .counter-badge {
+  font-size: 0.85rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 30px;
+  font-weight: 700;
+}
+
+.badge {
+  background: rgba(79, 70, 229, 0.08);
+  color: #4f46e5;
+  border: 1px solid rgba(79, 70, 229, 0.2);
+}
+
+.counter-badge {
+  background: rgba(124, 58, 237, 0.08);
+  color: #7c3aed;
+  border: 1px solid rgba(124, 58, 237, 0.2);
+}
+
+.guide-text {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.guide-text i {
+  width: 14px;
+  height: 14px;
+  color: #4f46e5;
+}
+
+/* User Info Form styling */
+.user-info-section {
+  padding: 1.8rem 2rem;
+}
+
+.user-info-section .section-title {
+  margin-bottom: 1.5rem;
+}
+
+.input-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 1.25rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.input-group.full-width {
+  grid-column: span 2;
+}
+
+.input-group label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.input-group input {
+  background: var(--bg-input);
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  color: var(--text-main);
+  font-family: var(--font-family);
+  font-size: 0.95rem;
+  transition: var(--transition-smooth);
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 4px var(--glow-color);
+}
+
+.input-group input::placeholder {
+  color: #94a3b8;
+}
+
+/* ----------------------------------------------------
+   5. Card Components with Adjusted Alpha Color Fills
+---------------------------------------------------- */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1.2rem;
+}
+
+/* Basic Card Layout */
+.comp-card {
+  border: 1.5px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.25rem;
+  cursor: grab;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+              border-color 0.25s ease, 
+              box-shadow 0.3s ease, 
+              opacity 0.25s ease,
+              background 0.25s ease;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+  height: 240px; /* fixed height for alignment */
+}
+
+.comp-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.06);
+}
+
+.comp-card:active {
+  cursor: grabbing;
+}
+
+/* Color Coding Themes (Alpha blended backgrounds as requested) */
+.theme-purple { background: rgba(139, 92, 246, 0.08); border-color: rgba(139, 92, 246, 0.2); }
+.theme-purple:hover { border-color: rgba(139, 92, 246, 0.45); box-shadow: 0 10px 25px rgba(139, 92, 246, 0.12); }
+
+.theme-blue { background: rgba(59, 130, 246, 0.08); border-color: rgba(59, 130, 246, 0.2); }
+.theme-blue:hover { border-color: rgba(59, 130, 246, 0.45); box-shadow: 0 10px 25px rgba(59, 130, 246, 0.12); }
+
+.theme-emerald { background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.2); }
+.theme-emerald:hover { border-color: rgba(16, 185, 129, 0.45); box-shadow: 0 10px 25px rgba(16, 185, 129, 0.12); }
+
+.theme-amber { background: rgba(245, 158, 11, 0.08); border-color: rgba(245, 158, 11, 0.2); }
+.theme-amber:hover { border-color: rgba(245, 158, 11, 0.45); box-shadow: 0 10px 25px rgba(245, 158, 11, 0.12); }
+
+.theme-rose { background: rgba(236, 72, 153, 0.08); border-color: rgba(236, 72, 153, 0.2); }
+.theme-rose:hover { border-color: rgba(236, 72, 153, 0.45); box-shadow: 0 10px 25px rgba(236, 72, 153, 0.12); }
+
+.theme-indigo { background: rgba(99, 102, 241, 0.08); border-color: rgba(99, 102, 241, 0.2); }
+.theme-indigo:hover { border-color: rgba(99, 102, 241, 0.45); box-shadow: 0 10px 25px rgba(99, 102, 241, 0.12); }
+
+.theme-teal { background: rgba(20, 184, 166, 0.08); border-color: rgba(20, 184, 166, 0.2); }
+.theme-teal:hover { border-color: rgba(20, 184, 166, 0.45); box-shadow: 0 10px 25px rgba(20, 184, 166, 0.12); }
+
+.theme-violet { background: rgba(79, 70, 229, 0.08); border-color: rgba(79, 70, 229, 0.2); }
+.theme-violet:hover { border-color: rgba(79, 70, 229, 0.45); box-shadow: 0 10px 25px rgba(79, 70, 229, 0.12); }
+
+.theme-cyan { background: rgba(6, 182, 212, 0.08); border-color: rgba(6, 182, 212, 0.2); }
+.theme-cyan:hover { border-color: rgba(6, 182, 212, 0.45); box-shadow: 0 10px 25px rgba(6, 182, 212, 0.12); }
+
+.theme-pink { background: rgba(244, 63, 94, 0.08); border-color: rgba(244, 63, 94, 0.2); }
+.theme-pink:hover { border-color: rgba(244, 63, 94, 0.45); box-shadow: 0 10px 25px rgba(244, 63, 94, 0.12); }
+
+/* Glowing Top Indicator by category */
+.card-header-theme {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+}
+
+.theme-purple .card-header-theme { background: var(--theme-purple-grad); }
+.theme-blue .card-header-theme { background: var(--theme-blue-grad); }
+.theme-emerald .card-header-theme { background: var(--theme-emerald-grad); }
+.theme-amber .card-header-theme { background: var(--theme-amber-grad); }
+.theme-rose .card-header-theme { background: var(--theme-rose-grad); }
+.theme-indigo .card-header-theme { background: var(--theme-indigo-grad); }
+.theme-teal .card-header-theme { background: var(--theme-teal-grad); }
+.theme-violet .card-header-theme { background: var(--theme-violet-grad); }
+.theme-cyan .card-header-theme { background: var(--theme-cyan-grad); }
+.theme-pink .card-header-theme { background: var(--theme-pink-grad); }
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.8rem;
+}
+
+.card-tag {
+  font-size: 0.72rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 20px;
+  background: rgba(15, 23, 42, 0.05);
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.card-icon-box {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.theme-purple .card-icon-box { background: var(--theme-purple-grad); }
+.theme-blue .card-icon-box { background: var(--theme-blue-grad); }
+.theme-emerald .card-icon-box { background: var(--theme-emerald-grad); }
+.theme-amber .card-icon-box { background: var(--theme-amber-grad); }
+.theme-rose .card-icon-box { background: var(--theme-rose-grad); }
+.theme-indigo .card-icon-box { background: var(--theme-indigo-grad); }
+.theme-teal .card-icon-box { background: var(--theme-teal-grad); }
+.theme-violet .card-icon-box { background: var(--theme-violet-grad); }
+.theme-cyan .card-icon-box { background: var(--theme-cyan-grad); }
+.theme-pink .card-icon-box { background: var(--theme-pink-grad); }
+
+.card-title-area h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 0.1rem;
+}
+
+.card-title-area .eng-title {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.card-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.8rem;
+  line-height: 1.45;
+  flex-grow: 1;
+}
+
+.card-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: auto;
+}
+
+.keyword-badge {
+  font-size: 0.68rem;
+  color: #4f46e5;
+  background: rgba(79, 70, 229, 0.06);
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+/* Card drag/select states */
+.comp-card.dragging {
+  opacity: 0.35;
+  border: 1.5px dashed #4f46e5;
+  transform: scale(0.95);
+  box-shadow: none;
+}
+
+/* Visually marks card as selected in the pool */
+.comp-card.selected-in-pool {
+  opacity: 0.18;
+  cursor: not-allowed !important;
+  pointer-events: none;
+}
+
+.comp-card.selected-in-pool:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* ----------------------------------------------------
+   6. Slots Styling (Selection Area)
+---------------------------------------------------- */
+.slots-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.slot-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.slot-header {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #4f46e5;
+  text-align: center;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(79, 70, 229, 0.05);
+  padding: 0.4rem;
+  border-radius: 8px;
+  border: 1px solid rgba(79, 70, 229, 0.12);
+}
+
+.slot {
+  height: 256px; /* slightly taller than the card */
+  background: #f1f5f9;
+  border: 2px dashed #cbd5e1;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: var(--transition-smooth);
+}
+
+/* When dragging hover over slot */
+.slot.drag-over {
+  border-color: #4f46e5;
+  background: rgba(79, 70, 229, 0.04);
+  box-shadow: 0 0 15px rgba(79, 70, 229, 0.05) inset;
+  transform: scale(1.02);
+}
+
+/* Slots placeholder design */
+.slot-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  gap: 0.6rem;
+  text-align: center;
+  padding: 1rem;
+  pointer-events: none;
+  transition: var(--transition-smooth);
+}
+
+.placeholder-icon {
+  width: 32px;
+  height: 32px;
+  stroke-width: 1.5;
+  color: #94a3b8;
+}
+
+.slot-placeholder p {
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* Card inserted inside a slot styling */
+.slot .comp-card {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  margin: 0;
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.05);
+  animation: dropPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Keep solid pastel colors inside slot cards */
+.slot .comp-card.theme-purple { background: rgba(139, 92, 246, 0.14); border-color: rgba(139, 92, 246, 0.3); }
+.slot .comp-card.theme-blue { background: rgba(59, 130, 246, 0.14); border-color: rgba(59, 130, 246, 0.3); }
+.slot .comp-card.theme-emerald { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.3); }
+.slot .comp-card.theme-amber { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.3); }
+.slot .comp-card.theme-rose { background: rgba(236, 72, 153, 0.14); border-color: rgba(236, 72, 153, 0.3); }
+.slot .comp-card.theme-indigo { background: rgba(99, 102, 241, 0.14); border-color: rgba(99, 102, 241, 0.3); }
+.slot .comp-card.theme-teal { background: rgba(20, 184, 166, 0.14); border-color: rgba(20, 184, 166, 0.3); }
+.slot .comp-card.theme-violet { background: rgba(79, 70, 229, 0.14); border-color: rgba(79, 70, 229, 0.3); }
+.slot .comp-card.theme-cyan { background: rgba(6, 182, 212, 0.14); border-color: rgba(6, 182, 212, 0.3); }
+.slot .comp-card.theme-pink { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.3); }
+
+@keyframes dropPop {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Close/Remove button on selected card inside slot */
+.btn-remove-card {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #ffffff;
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: var(--transition-fast);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.btn-remove-card:hover {
+  background: #ef4444;
+  color: #fff;
+  transform: scale(1.1);
+}
+
+.btn-remove-card i {
+  width: 12px;
+  height: 12px;
+}
+
+/* ----------------------------------------------------
+   7. Buttons Panel & Global Button Styling
+---------------------------------------------------- */
+.actions-panel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 2.2rem;
+  border-radius: 12px;
+  font-family: var(--font-family);
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  border: none;
+  outline: none;
+}
+
+.btn i {
+  width: 18px;
+  height: 18px;
+}
+
+.btn-primary {
+  background: var(--grad-primary);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(79, 70, 229, 0.25);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(79, 70, 229, 0.4);
+  filter: brightness(1.1);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-primary:disabled {
+  background: #cbd5e1;
+  color: #94a3b8;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: var(--text-main);
+  border: 1.5px solid #cbd5e1;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+.btn-secondary:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+/* ----------------------------------------------------
+   8. Responsive Layouts
+---------------------------------------------------- */
+@media (max-width: 1024px) {
+  .app-container {
+    width: 95%;
+  }
+}
+
+@media (max-width: 860px) {
+  .slots-container {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+  .slot {
+    height: 180px; /* smaller on vertical mobile view */
+  }
+  .slot .comp-card {
+    height: 100%;
+  }
+  .input-grid {
+    grid-template-columns: 1fr;
+  }
+  .input-group.full-width {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 580px) {
+  .app-header h1 {
+    font-size: 2rem;
+  }
+  .glass-panel {
+    padding: 1.5rem 1.2rem;
+  }
+  .actions-panel {
+    flex-direction: column;
+    width: 100%;
+  }
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ----------------------------------------------------
+   9. Offscreen PDF Report Styling (Light theme, structured A4 sheet)
+---------------------------------------------------- */
+#pdf-export-container {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  width: 794px; /* Exact A4 width at 96 dpi */
+  background: #ffffff;
+  color: #1e293b;
+  font-family: var(--font-family);
+  padding: 45px 55px;
+  box-sizing: border-box;
+}
+
+.pdf-header {
+  border-bottom: 2px solid #4f46e5;
+  padding-bottom: 20px;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.pdf-header .pdf-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #4f46e5;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.pdf-header h1 {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+
+.pdf-header p {
+  font-size: 13px;
+  color: #475569;
+}
+
+/* PDF Metadata Block */
+.pdf-metadata {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 15px 20px;
+  margin-bottom: 30px;
+  border: 1px solid #e2e8f0;
+}
+
+.pdf-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pdf-meta-label {
+  font-size: 10px;
+  color: #64748b;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.pdf-meta-value {
+  font-size: 13px;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+/* Competency lists in PDF */
+.pdf-selected-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.pdf-card {
+  border: 1px solid #e2e8f0;
+  border-left: 6px solid #4f46e5; /* overridden dynamically by JS based on theme color */
+  border-radius: 12px;
+  padding: 20px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  page-break-inside: avoid;
+}
+
+/* Assign solid colors to PDF cards left borders based on theme */
+.pdf-card.pdf-theme-purple { border-left-color: #8b5cf6; }
+.pdf-card.pdf-theme-blue { border-left-color: #3b82f6; }
+.pdf-card.pdf-theme-emerald { border-left-color: #10b981; }
+.pdf-card.pdf-theme-amber { border-left-color: #f59e0b; }
+.pdf-card.pdf-theme-rose { border-left-color: #ec4899; }
+.pdf-card.pdf-theme-indigo { border-left-color: #6366f1; }
+.pdf-card.pdf-theme-teal { border-left-color: #14b8a6; }
+.pdf-card.pdf-theme-violet { border-left-color: #4f46e5; }
+.pdf-card.pdf-theme-cyan { border-left-color: #06b6d4; }
+.pdf-card.pdf-theme-pink { border-left-color: #f43f5e; }
+
+.pdf-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pdf-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pdf-card-title h2 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.pdf-card-title span {
+  font-size: 11px;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.pdf-card-tag {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: #f1f5f9;
+  color: #475569;
+  font-weight: 600;
+}
+
+.pdf-card-desc {
+  font-size: 12.5px;
+  color: #334155;
+  line-height: 1.6;
+}
+
+.pdf-card-keywords {
+  display: flex;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.pdf-keyword-badge {
+  font-size: 10px;
+  color: #4f46e5;
+  background: #e0e7ff;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.pdf-card-priority {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #7c3aed;
+  border: 1px solid #d8b4fe;
+  background: #fdf4ff;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+
+/* User Vision Statement area in PDF */
+.pdf-vision-box {
+  background: #f5f3ff;
+  border: 1px dashed #c084fc;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 40px;
+}
+
+.pdf-vision-title {
+  font-size: 11px;
+  color: #7c3aed;
+  font-weight: 700;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.pdf-vision-content {
+  font-size: 13px;
+  font-style: italic;
+  color: #581c87;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* PDF Footer styling */
+.pdf-footer {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 15px;
+  text-align: center;
+  font-size: 10px;
+  color: #94a3b8;
+  margin-top: auto;
+}
